@@ -5,55 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zureteiru</title>
 <meta name="description" content="Workshop archive by Zureteiru: hardware build guides, offline Japanese reading and karaoke tools, synced music, and self-study agent skills.">
-<script>
-try {
-  var t = localStorage.getItem('zure-theme');
-  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-} catch (_) {}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --paper:#e8dccb;
-  --card:#f2e9dc;
-  --ink:#231a12;
-  --muted:#6e5e4c;
-  --line:rgba(35,26,18,.14);
-  --line-strong:rgba(35,26,18,.4);
-  --shu:#3f5a33;
-  --two:#6f7f3a;
-  --shu-ink:#f4f8f3;
-  --shift:2px;
-  --display:"Young Serif",Georgia,serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#22170f;
-    --card:#2c1f15;
-    --ink:#efe3d1;
-    --muted:#b29c82;
-    --line:rgba(239,227,209,.12);
-    --line-strong:rgba(239,227,209,.34);
-    --shu:#9db57a;
-    --two:#c9c46e;
-    --shu-ink:#0f1512;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#22170f;
-  --card:#2c1f15;
+  --paper:#2c1f15;
+  --card:#36271b;
   --ink:#efe3d1;
-  --muted:#b29c82;
+  --muted:#b9a388;
   --line:rgba(239,227,209,.12);
   --line-strong:rgba(239,227,209,.34);
   --shu:#9db57a;
   --two:#c9c46e;
   --shu-ink:#0f1512;
+  --shift:2px;
+  --display:"Young Serif",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 
@@ -122,33 +91,6 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   letter-spacing:.14em;
   text-transform:uppercase;
 }
-.controls{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-shrink:0;
-}
-.ctrl-btn{
-  appearance:none;
-  background:var(--card);
-  color:var(--ink);
-  border:1px solid var(--line-strong);
-  border-radius:0;
-  padding:5px 10px;
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.04em;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  transition:border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
-}
-.ctrl-btn:hover{
-  border-color:var(--shu);
-  color:var(--shu);
-}
-.ctrl-btn:active{transform:translateY(1px)}
 
 /* Hero */
 .hero{
@@ -509,11 +451,6 @@ a:focus-visible,button:focus-visible{
       <div class="brand">
         <span class="brand-word">Zureteiru</span>
       </div>
-      <div class="controls">
-        <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
-          <span id="theme-label">Light</span>
-        </button>
-      </div>
     </header>
 
     <main>
@@ -701,35 +638,6 @@ a:focus-visible,button:focus-visible{
 
 <script>
 (function () {
-  var root = document.documentElement;
-  var themeBtn = document.getElementById('theme-toggle');
-  var themeLabel = document.getElementById('theme-label');
-  var mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-
-  function currentTheme() {
-    var explicit = root.dataset.theme;
-    if (explicit === 'dark' || explicit === 'light') return explicit;
-    return (mql && mql.matches) ? 'dark' : 'light';
-  }
-
-  function renderTheme() {
-    var dark = currentTheme() === 'dark';
-    themeLabel.textContent = dark ? 'Dark' : 'Light';
-    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-  }
-
-  themeBtn.addEventListener('click', function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('zure-theme', next); } catch (_) {}
-    renderTheme();
-  });
-
-  if (mql && mql.addEventListener) {
-    mql.addEventListener('change', renderTheme);
-  }
-  renderTheme();
-
 
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('#catalog-list .row'));
