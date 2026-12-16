@@ -406,6 +406,22 @@ a:focus-visible,button:focus-visible{
   border-radius:3px;
 }
 
+/* CRT phosphor bleed: soft glow around edges, accents and big type */
+:root{
+  --bleed:color-mix(in srgb,var(--shu) 38%,transparent);
+  --bleed-ink:color-mix(in srgb,var(--ink) 22%,transparent);
+}
+.hero-title{text-shadow:0 0 1px var(--bleed-ink),0 0 18px color-mix(in srgb,var(--ink) 14%,transparent)}
+.sec-head h2,.brand-word{text-shadow:0 0 10px var(--bleed-ink)}
+.hero-rule::before{box-shadow:0 0 6px var(--bleed),0 0 14px var(--bleed)}
+.plate{box-shadow:-3px 0 10px -3px var(--bleed),0 0 14px -4px var(--bleed-ink),inset 0 0 22px -10px var(--bleed)}
+.plate:hover{box-shadow:-4px 0 14px -3px var(--bleed),0 0 18px -4px var(--bleed),inset 0 0 26px -10px var(--bleed)}
+.chip,.plate-source,.filter-btn{box-shadow:0 0 6px -1px var(--bleed-ink)}
+.filter-btn[aria-pressed="true"]{box-shadow:0 0 8px -1px var(--bleed),inset 0 0 8px -3px var(--bleed)}
+.plate-url,.plate-kicker{text-shadow:0 0 6px var(--bleed)}
+.sec-head,.topbar{box-shadow:0 1px 6px -3px var(--bleed-ink)}
+.row a:hover .row-title{text-shadow:0 0 8px var(--bleed)}
+
 @keyframes rise{
   from{opacity:0;transform:translateY(18px)}
   to{opacity:1;transform:none}
