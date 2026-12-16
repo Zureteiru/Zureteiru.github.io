@@ -406,21 +406,17 @@ a:focus-visible,button:focus-visible{
   border-radius:3px;
 }
 
-/* CRT phosphor bleed: soft glow around edges, accents and big type */
-:root{
-  --bleed:color-mix(in srgb,var(--shu) 38%,transparent);
-  --bleed-ink:color-mix(in srgb,var(--ink) 22%,transparent);
+/* CRT phosphor bleed: grainy, uneven halo from SVG noise filters (defs at top of body) */
+.hero-title,.sec-head h2,.brand-word,.plate-title{filter:url(#bleed-text)}
+.hero-rule::before{filter:url(#bleed-line)}
+.chip,.filter-btn{position:relative}
+.plate::before,.chip::before,.plate-source::before,.filter-btn::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  border:1px solid var(--line-strong);filter:url(#bleed-edge);
 }
-.hero-title{text-shadow:0 0 1px var(--bleed-ink),0 0 18px color-mix(in srgb,var(--ink) 14%,transparent)}
-.sec-head h2,.brand-word{text-shadow:0 0 10px var(--bleed-ink)}
-.hero-rule::before{box-shadow:0 0 6px var(--bleed),0 0 14px var(--bleed)}
-.plate{box-shadow:-3px 0 10px -3px var(--bleed),0 0 14px -4px var(--bleed-ink),inset 0 0 22px -10px var(--bleed)}
-.plate:hover{box-shadow:-4px 0 14px -3px var(--bleed),0 0 18px -4px var(--bleed),inset 0 0 26px -10px var(--bleed)}
-.chip,.plate-source,.filter-btn{box-shadow:0 0 6px -1px var(--bleed-ink)}
-.filter-btn[aria-pressed="true"]{box-shadow:0 0 8px -1px var(--bleed),inset 0 0 8px -3px var(--bleed)}
-.plate-url,.plate-kicker{text-shadow:0 0 6px var(--bleed)}
-.sec-head,.topbar{box-shadow:0 1px 6px -3px var(--bleed-ink)}
-.row a:hover .row-title{text-shadow:0 0 8px var(--bleed)}
+.plate::before{border-left:4px solid var(--shu);opacity:.9}
+.filter-btn[aria-pressed="true"]::before{border-color:var(--shu)}
+.plate:hover::before{border-color:var(--shu)}
 
 @keyframes rise{
   from{opacity:0;transform:translateY(18px)}
@@ -456,6 +452,35 @@ a:focus-visible,button:focus-visible{
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- grain mask: alpha follows fractal noise, so the halo breaks up like phosphor -->
+    <filter id="bleed-edge" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feGaussianBlur in="rough" stdDeviation="3" result="b"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.85" result="grain"/>
+      <feComposite in="b" in2="grain" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="rough"/></feMerge>
+    </filter>
+    <filter id="bleed-line" x="-30%" y="-500%" width="160%" height="1100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feGaussianBlur in="rough" stdDeviation="3.5" result="b"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.6 0 0 0 -0.9" result="grain"/>
+      <feComposite in="b" in2="grain" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="halo"/><feMergeNode in="rough"/></feMerge>
+    </filter>
+    <filter id="bleed-text" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="11" result="n"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -0.95" result="grain"/>
+      <feComposite in="b" in2="grain" operator="in" result="halo"/>
+      <feComponentTransfer in="halo" result="halo2"><feFuncA type="linear" slope="1"/></feComponentTransfer>
+      <feMerge><feMergeNode in="halo2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
 <div class="stage">
   <div class="ruled" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
