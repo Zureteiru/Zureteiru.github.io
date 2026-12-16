@@ -17,7 +17,7 @@
   --line:rgba(237,229,214,.14);
   --line-strong:rgba(237,229,214,.4);
   --shu:#9db57a;
-  --two:#c9c46e;
+  --two:var(--shu);
   --shu-ink:#0f1512;
   --shift:2px;
   --display:"Young Serif",Georgia,serif;
@@ -126,7 +126,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 }
 
 .hero-rule{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
-.hero-rule::before{content:"";width:40px;height:3px;background:linear-gradient(90deg,var(--shu) 0 60%,var(--two) 60%)}
+.hero-rule::before{content:"";width:40px;height:3px;background:var(--shu)}
 
 .lead{
   margin:0;
