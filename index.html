@@ -1,105 +1,758 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zureteiru</title>
-<meta name="description" content="Sites and projects by Zureteiru: build guides, Japanese reading tools, karaoke and music sync.">
+<meta name="description" content="Workshop archive by Zureteiru: hardware build guides, offline Japanese reading and karaoke tools, synced music, and self-study agent skills.">
+<script>
+try {
+  var t = localStorage.getItem('zure-theme');
+  if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+} catch (_) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#f3f4f2; --panel:#ffffff; --ink:#1d2321; --muted:#5d6763; --line:#cfd5d1;
-  --accent:#b2551d; --soft:#f6ece5;
+  --paper:#eceee6;
+  --card:#f6f7f1;
+  --ink:#151a17;
+  --muted:#5b655f;
+  --line:rgba(21,26,23,.14);
+  --line-strong:rgba(21,26,23,.42);
+  --shu:#1d6b4a;
+  --shu-ink:#f4f8f3;
+  --shift:2px;
+  --display:"Young Serif",Georgia,serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --cond:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
-  --accent:#e58a4f; --soft:#2a221d; color-scheme:dark}}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#121614;
+    --card:#19201c;
+    --ink:#e3e9e3;
+    --muted:#95a29a;
+    --line:rgba(227,233,227,.13);
+    --line-strong:rgba(227,233,227,.38);
+    --shu:#6cc79a;
+    --shu-ink:#0f1512;
+    color-scheme:dark;
+  }
+}
 :root[data-theme="dark"]{
-  --bg:#141917; --panel:#1c2220; --ink:#e6ebe8; --muted:#9aa5a0; --line:#323b38;
-  --accent:#e58a4f; --soft:#2a221d; color-scheme:dark}
+  --paper:#121614;
+  --card:#19201c;
+  --ink:#e3e9e3;
+  --muted:#95a29a;
+  --line:rgba(227,233,227,.13);
+  --line-strong:rgba(227,233,227,.38);
+  --shu:#6cc79a;
+  --shu-ink:#0f1512;
+  color-scheme:dark;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
-.wrap{max-width:980px;margin:0 auto;padding-block:48px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:var(--cond);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,52px)}
-h2{font-size:22px}
-h3{font-size:18px}
-p{margin:0;max-width:66ch}
-.lead{color:var(--muted)}
-header{display:grid;gap:10px}
-section{display:grid;gap:14px}
-.sec{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.sec .eyebrow{margin-left:auto}
-.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.sites a{display:grid;gap:8px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;color:inherit;text-decoration:none;min-width:0;position:relative}
-.sites a::after{content:"↗";position:absolute;right:16px;top:14px;color:var(--muted);font-size:16px}
-.sites a:hover{border-color:var(--accent)}
-.sites a:hover::after{color:var(--accent)}
-.url{font-family:var(--mono);font-size:12px;color:var(--accent);overflow-wrap:anywhere}
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 28px}
-.group{display:grid;gap:4px;align-content:start}
-.group h3{font-size:15px;font-family:var(--mono);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.repo{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.repo:hover strong{color:var(--accent)}
-.repo strong{font-weight:600}
-.repo span{font-size:14px;color:var(--muted)}
-.repo em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-footer{font-size:13px;color:var(--muted)}
-footer a{color:inherit}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+.stage{
+  position:relative;
+  min-height:100svh;
+  overflow-x:clip;
+  isolation:isolate;
+}
+
+/* Ruled backdrop and paper grain */
+.ruled{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:2.5rem 100%;
+  opacity:.62;
+  -webkit-mask-image:linear-gradient(#0000,#000 18% 82%,#0000);
+  mask-image:linear-gradient(#0000,#000 18% 82%,#0000);
+}
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+
+.wrap{
+  max-width:960px;
+  margin:0 auto;
+  padding-top:24px;
+  padding-bottom:72px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+  display:grid;
+  gap:52px;
+}
+
+/* Top bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  min-width:0;
+}
+.brand-word{
+  font-family:var(--mono);
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.ctrl-btn{
+  appearance:none;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line-strong);
+  border-radius:0;
+  padding:5px 10px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.ctrl-btn:hover{
+  border-color:var(--shu);
+  color:var(--shu);
+}
+.ctrl-btn:active{transform:translateY(1px)}
+
+/* Hero */
+.hero{
+  display:grid;
+  gap:18px;
+  padding-block:8px 4px;
+}
+.hero-tag{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  animation:rise .65s cubic-bezier(.22,1,.36,1) both;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-title{
+  position:relative;
+  display:inline-block;
+  width:fit-content;
+  margin:0;
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(2.8rem,9vw,5.6rem);
+  line-height:1;
+  letter-spacing:-.015em;
+  white-space:nowrap;
+  animation:rise .7s cubic-bezier(.22,1,.36,1) .08s both;
+}
+
+.hero-rule{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
+.hero-rule::before{content:"";width:28px;height:3px;background:var(--shu)}
+
+.lead{
+  margin:0;
+  max-width:58ch;
+  font-size:15.5px;
+  color:var(--muted);
+  animation:rise .7s cubic-bezier(.22,1,.36,1) .16s both;
+}
+
+/* Sections */
+section{
+  display:grid;
+  gap:20px;
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line-strong);
+}
+.sec-head h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:400;
+  font-size:24px;
+  line-height:1.1;
+}
+
+/* Specimen Plate (merged Live site) */
+.plate{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-left:4px solid var(--shu);
+  padding:24px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:20px 28px;
+  align-items:center;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.plate:hover{
+  border-color:var(--shu);
+  background:color-mix(in srgb,var(--card) 88%,var(--shu));
+}
+
+.plate-body{
+  display:grid;
+  gap:10px;
+  min-width:0;
+}
+.plate-kicker{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--shu);
+}
+.plate-title{
+  margin:0;
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(24px,3.6vw,30px);
+  line-height:1.15;
+}
+.plate-primary{
+  color:inherit;
+  text-decoration:none;
+}
+.plate-primary::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+.plate:hover .plate-primary{color:var(--shu)}
+.plate-desc{
+  margin:0;
+  max-width:58ch;
+  color:var(--muted);
+  font-size:14.5px;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:2px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:11px;
+  padding:3px 8px;
+  border:1px solid var(--line);
+  background:color-mix(in srgb,var(--paper) 65%,transparent);
+  color:var(--ink);
+  border-radius:2px;
+}
+.plate-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  margin-top:4px;
+  font-family:var(--mono);
+  font-size:12px;
+}
+.plate-url{
+  color:var(--shu);
+  overflow-wrap:anywhere;
+}
+.plate-source{
+  position:relative;
+  z-index:2;
+  color:var(--ink);
+  text-decoration:none;
+  padding:3px 9px;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  background:var(--paper);
+  transition:border-color .18s ease,color .18s ease,background-color .18s ease;
+}
+.plate-source:hover{
+  border-color:var(--shu);
+  color:var(--shu);
+}
+.plate-diagram{
+  width:152px;
+  height:118px;
+  color:var(--ink);
+  opacity:.82;
+  flex-shrink:0;
+}
+
+/* Filter pills */
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.filter-btn{
+  appearance:none;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:5px 12px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.02em;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:border-color .16s ease,color .16s ease,background-color .16s ease;
+}
+.filter-btn:hover{
+  border-color:var(--line-strong);
+  color:var(--ink);
+}
+.filter-btn[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+.filter-btn span{
+  opacity:.68;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Catalog list */
+.catalog{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-bottom:1px solid var(--line);
+}
+.row[hidden]{display:none}
+.row a{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) auto 20px;
+  gap:8px 18px;
+  align-items:baseline;
+  padding:15px 6px;
+  border-top:1px solid var(--line);
+  color:inherit;
+  text-decoration:none;
+  transition:background-color .16s ease;
+}
+.row a:hover{
+  background:color-mix(in srgb,var(--card) 72%,transparent);
+}
+.row-num{
+  font-family:var(--mono);
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.row-main{
+  display:grid;
+  gap:3px;
+  min-width:0;
+}
+.row-title{
+  font-weight:600;
+  font-size:15.5px;
+  letter-spacing:-.01em;
+  transition:color .16s ease,transform .16s ease;
+}
+.row-desc{
+  font-size:13.5px;
+  color:var(--muted);
+}
+.row-meta{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--muted);
+  white-space:nowrap;
+  text-align:right;
+}
+.row-arrow{
+  font-family:var(--mono);
+  font-size:14px;
+  color:var(--muted);
+  text-align:right;
+  transition:transform .18s ease,color .18s ease;
+}
+.row a:hover .row-title{
+  color:var(--shu);
+}
+.row a:hover .row-num{
+  color:var(--shu);
+}
+.row a:hover .row-arrow{
+  color:var(--shu);
+  transform:translate(var(--shift),calc(var(--shift) * -1));
+}
+
+/* Footer / Colophon */
+.colophon{
+  padding-top:18px;
+  border-top:1px solid var(--line-strong);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 24px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+}
+.colophon-mark{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.colophon a{
+  color:var(--ink);
+  text-decoration:none;
+  border-bottom:1px solid var(--line-strong);
+  padding-bottom:1px;
+  transition:color .16s ease,border-color .16s ease;
+}
+.colophon a:hover{
+  color:var(--shu);
+  border-color:var(--shu);
+}
+
+a:focus-visible,button:focus-visible{
+  outline:2px solid var(--shu);
+  outline-offset:3px;
+  border-radius:3px;
+}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+
+@media (max-width:720px){
+  .wrap{gap:40px}
+  .plate{grid-template-columns:minmax(0,1fr);padding:18px}
+  .plate-diagram{display:none}
+  .row a{
+    grid-template-columns:30px minmax(0,1fr) 18px;
+    grid-template-rows:auto auto;
+    gap:4px 12px;
+    padding:14px 4px;
+  }
+  .row-meta{
+    grid-column:2;
+    grid-row:2;
+    text-align:left;
+    margin-top:2px;
+  }
+  .row-arrow{
+    grid-column:3;
+    grid-row:1;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-tag,.hero-title,.hero-rule,.lead{animation:none !important}
+  *{transition:none !important}
+}
 </style>
-<div class="wrap">
-<header>
-  <div class="eyebrow">github.com/Zureteiru</div>
-  <h1>Zureteiru</h1>
-  <p class="lead">Things I build: hardware guides, Japanese reading and karaoke tools, and music sync. Live sites first, then the code.</p>
-</header>
+</head>
+<body>
+<div class="stage">
+  <div class="ruled" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-<section aria-labelledby="sites">
-  <div class="sec"><h2 id="sites">Site</h2><span class="eyebrow">open in browser</span></div>
-  <div class="sites">
-    <a href="https://zureteiru.github.io/build-guides/">
-      <h3>Build guides</h3>
-      <p class="lead">Soldering and build guides for our milled circuit boards, plus an animated 3D assembly guide for the MicroManipulatorStepper v4.</p>
-      <span class="url">zureteiru.github.io/build-guides</span>
-    </a>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-word">Zureteiru</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="ctrl-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1 class="hero-title">Zureteiru</h1>
+        <div class="hero-rule">github.com/Zureteiru</div>
+        <p class="lead">Things I build: hardware assembly and PCB soldering guides, offline Japanese reading and karaoke tools, synced music, and self-study agent skills.</p>
+      </div>
+
+      <section aria-labelledby="sec-site" style="margin-top:44px">
+        <div class="sec-head">
+          <h2 id="sec-site">Live site</h2>
+          <span class="eyebrow">open in browser</span>
+        </div>
+
+        <article class="plate">
+
+          <div class="plate-body">
+            <div class="plate-kicker">
+              <span>Bench guides</span>
+              <span>·</span>
+              <span>3D + Copper</span>
+            </div>
+            <h3 class="plate-title">
+              <a class="plate-primary" href="https://zureteiru.github.io/build-guides/">Build guides</a>
+            </h3>
+            <p class="plate-desc">Animated 3D assembly guide for Micro-manipulator v4 alongside step-by-step soldering sheets for single-sided LPKF E44 milled PCBs (Impulse v1 and Pressure Amp v1).</p>
+            <div class="chips" aria-label="Included guides">
+              <span class="chip">3D Assembly</span>
+              <span class="chip">LPKF E44 PCBs</span>
+              <span class="chip">Impulse</span>
+              <span class="chip">Pressure Amp</span>
+            </div>
+            <div class="plate-links">
+              <span class="plate-url">zureteiru.github.io/build-guides ↗</span>
+              <a class="plate-source" href="https://github.com/Zureteiru/build-guides">source ↗</a>
+            </div>
+          </div>
+
+          <svg class="plate-diagram" viewBox="0 0 152 118" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="140" height="106" rx="2" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+            <path d="M24 34h30l12 12h36" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M24 58h24l10-12M24 82h42l14-14h22" stroke="currentColor" stroke-width="1.4" stroke-opacity=".72"/>
+            <circle cx="24" cy="34" r="3" fill="var(--shu)"/>
+            <circle cx="24" cy="58" r="3" fill="currentColor"/>
+            <circle cx="24" cy="82" r="3" fill="currentColor"/>
+            <rect x="102" y="38" width="24" height="36" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="114" cy="56" r="6" stroke="var(--shu)" stroke-width="1.3"/>
+            <path d="M114 44v24M102 56h24" stroke="var(--shu)" stroke-width=".9" stroke-opacity=".8"/>
+            <path d="M126 16v12M120 22h12" stroke="var(--shu)" stroke-width="1.1"/>
+          </svg>
+        </article>
+      </section>
+
+      <section aria-labelledby="sec-code" style="margin-top:48px">
+        <div class="sec-head">
+          <h2 id="sec-code">Selected code</h2>
+          <span class="eyebrow" id="catalog-count">09 · source on GitHub</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter repositories by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span>9</span></button>
+          <button type="button" class="filter-btn" data-filter="japanese" aria-pressed="false">Japanese &amp; Reading <span>3</span></button>
+          <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">Audio &amp; Media <span>3</span></button>
+          <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Hardware &amp; Display <span>1</span></button>
+          <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools &amp; Bots <span>2</span></button>
+        </div>
+
+        <ol class="catalog" id="catalog-list">
+          <li class="row" data-cat="japanese">
+            <a href="https://github.com/Zureteiru/safir">
+              <span class="row-num">01</span>
+              <span class="row-main">
+                <span class="row-title">safir</span>
+                <span class="row-desc">Offline Japanese visual-novel OCR and pop-up dictionary overlay that runs directly on the Nintendo Switch.</span>
+              </span>
+              <span class="row-meta">Japanese &amp; Reading · C</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="japanese">
+            <a href="https://github.com/Zureteiru/safir-muos">
+              <span class="row-num">02</span>
+              <span class="row-main">
+                <span class="row-title">safir-muos</span>
+                <span class="row-desc">Offline Japanese OCR and pop-up dictionary overlay for RetroArch on muOS handhelds (RG28XX / Allwinner H700).</span>
+              </span>
+              <span class="row-meta">Japanese &amp; Reading · C++</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="japanese">
+            <a href="https://github.com/Zureteiru/fate-slop-order">
+              <span class="row-num">03</span>
+              <span class="row-main">
+                <span class="row-title">Fate/Slop Order</span>
+                <span class="row-desc">Fate/Grand Order story reader with Japanese dictionary lookups for Switch, Windows, and PortMaster handhelds.</span>
+              </span>
+              <span class="row-meta">Japanese &amp; Reading · C++</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="audio">
+            <a href="https://github.com/Zureteiru/jakaratra">
+              <span class="row-num">04</span>
+              <span class="row-main">
+                <span class="row-title">jakaratra</span>
+                <span class="row-desc">Automatic Japanese karaoke subtitles (.ass) with vocal separation, Whisper + MMS forced alignment, and readings by sound.</span>
+              </span>
+              <span class="row-meta">Audio &amp; Media · Python</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="audio">
+            <a href="https://github.com/Zureteiru/ytm-together">
+              <span class="row-num">05</span>
+              <span class="row-main">
+                <span class="row-title">ytm-together</span>
+                <span class="row-desc">Listen to YouTube Music together in Firefox in tight sync over a Cloudflare Worker relay.</span>
+              </span>
+              <span class="row-meta">Audio &amp; Media · JavaScript</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="audio">
+            <a href="https://github.com/Zureteiru/Kindle-Youtube-Music-Thing">
+              <span class="row-num">06</span>
+              <span class="row-main">
+                <span class="row-title">Kindle YouTube Music</span>
+                <span class="row-desc">Displays the currently playing YouTube Music track on a jailbroken Kindle running kterm.</span>
+              </span>
+              <span class="row-meta">Audio &amp; Media · Python</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="hardware">
+            <a href="https://github.com/Zureteiru/shaderglass-samsung-tv">
+              <span class="row-num">07</span>
+              <span class="row-main">
+                <span class="row-title">ShaderGlass Samsung TV</span>
+                <span class="row-desc">Cheap Samsung TV shadow-mask CRT profile for ShaderGlass.</span>
+              </span>
+              <span class="row-meta">Hardware &amp; Display · CRT profile</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="tools">
+            <a href="https://github.com/Zureteiru/tutor-skills">
+              <span class="row-num">08</span>
+              <span class="row-main">
+                <span class="row-title">tutor-skills</span>
+                <span class="row-desc">Self-study agent skills: engineering dynamics and heat transfer tutor plus a Bloom's 2-Sigma Socratic tutor.</span>
+              </span>
+              <span class="row-meta">Tools &amp; Bots · Agent skills</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="row" data-cat="tools">
+            <a href="https://github.com/Zureteiru/JUSTaMudaeBotExtended">
+              <span class="row-num">09</span>
+              <span class="row-main">
+                <span class="row-title">JUSTaMudaeBotExtended</span>
+                <span class="row-desc">Extended Discord Mudae bot fork with extra commands and improvements.</span>
+              </span>
+              <span class="row-meta">Tools &amp; Bots · Python · fork</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span class="colophon-mark">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/>
+          <path d="M7 0v14M0 7h14"/>
+        </svg>
+        <span>Zureteiru · 2026</span>
+      </span>
+      <a href="https://github.com/Zureteiru">All public repositories on GitHub →</a>
+    </footer>
   </div>
-</section>
-
-<section aria-labelledby="projects">
-  <div class="sec"><h2 id="projects">Projects</h2><span class="eyebrow">source on GitHub</span></div>
-  <div class="groups">
-    <div class="group">
-      <h3>Japanese &amp; visual novels</h3>
-      <a class="repo" href="https://github.com/Zureteiru/safir"><strong>safir</strong><span>Visual-novel OCR and pop-up dictionary overlay that runs on the Nintendo Switch.</span><em>C</em></a>
-      <a class="repo" href="https://github.com/Zureteiru/safir-muos"><strong>safir-muos</strong><span>Offline Japanese OCR and pop-up dictionary overlay for RetroArch on muOS handhelds (RG28XX).</span><em>C++</em></a>
-      <a class="repo" href="https://github.com/Zureteiru/fate-slop-order"><strong>Fate/Slop Order</strong><span>Story reader with Japanese dictionary lookups for Switch, Windows and PortMaster handhelds.</span><em>C++</em></a>
-    </div>
-    <div class="group">
-      <h3>Karaoke &amp; music</h3>
-      <a class="repo" href="https://github.com/Zureteiru/jakaratra"><strong>jakaratra</strong><span>Automatic Japanese karaoke subtitles with vocal separation and forced alignment.</span><em>Python</em></a>
-      <a class="repo" href="https://github.com/Zureteiru/ytm-together"><strong>ytm-together</strong><span>Listen to YouTube Music together in Firefox, in tight sync.</span><em>JavaScript</em></a>
-      <a class="repo" href="https://github.com/Zureteiru/Kindle-Youtube-Music-Thing"><strong>Kindle YouTube Music</strong><span>Shows what YouTube Music is playing on a jailbroken Kindle.</span><em>Python</em></a>
-    </div>
-    <div class="group">
-      <h3>Hardware &amp; display</h3>
-      <a class="repo" href="https://github.com/Zureteiru/shaderglass-samsung-tv"><strong>shaderglass-samsung-tv</strong><span>ShaderGlass profile that makes PC games look like a cheap CRT TV with a shadow mask.</span><em>ShaderGlass profile</em></a>
-    </div>
-    <div class="group">
-      <h3>Bots</h3>
-      <a class="repo" href="https://github.com/Zureteiru/JUSTaMudaeBotExtended"><strong>JUSTaMudaeBotExtended</strong><span>Extended fork of a Mudae Discord bot.</span><em>Python · fork</em></a>
-    </div>
-    <div class="group">
-      <h3>Study &amp; AI tools</h3>
-      <a class="repo" href="https://github.com/Zureteiru/tutor-skills"><strong>tutor-skills</strong><span>Agent skills for self-study: an engineering dynamics and heat transfer tutor and a Socratic 2-Sigma tutor.</span><em>Agent skills</em></a>
-    </div>
-  </div>
-</section>
-
-<footer><a href="https://github.com/Zureteiru">All repositories on GitHub →</a></footer>
 </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeLabel = document.getElementById('theme-label');
+  var mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+  function currentTheme() {
+    var explicit = root.dataset.theme;
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return (mql && mql.matches) ? 'dark' : 'light';
+  }
+
+  function renderTheme() {
+    var dark = currentTheme() === 'dark';
+    themeLabel.textContent = dark ? 'Dark' : 'Light';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('zure-theme', next); } catch (_) {}
+    renderTheme();
+  });
+
+  if (mql && mql.addEventListener) {
+    mql.addEventListener('change', renderTheme);
+  }
+  renderTheme();
+
+
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#catalog-list .row'));
+  var countEl = document.getElementById('catalog-count');
+
+  function applyFilter(cat) {
+    var visible = 0;
+    rows.forEach(function (row) {
+      var show = cat === 'all' || row.dataset.cat === cat;
+      row.hidden = !show;
+      if (show) visible += 1;
+    });
+    filterBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.filter === cat ? 'true' : 'false');
+    });
+    if (countEl) {
+      var padded = visible < 10 ? '0' + visible : String(visible);
+      countEl.textContent = padded + ' · source on GitHub';
+    }
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyFilter(btn.dataset.filter);
+    });
+  });
+})();
+</script>
+</body>
 </html>
