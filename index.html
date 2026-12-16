@@ -36,18 +36,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   isolation:isolate;
 }
 
-/* Ruled backdrop and paper grain */
-.ruled{
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  pointer-events:none;
-  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:2.5rem 100%;
-  opacity:.3;
-  -webkit-mask-image:linear-gradient(#0000,#000 18% 82%,#0000);
-  mask-image:linear-gradient(#0000,#000 18% 82%,#0000);
-}
+/* Paper grain */
 .grain{
   position:fixed;
   inset:0;
@@ -455,7 +444,6 @@ a:focus-visible,button:focus-visible{
 </head>
 <body>
 <div class="stage">
-  <div class="ruled" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <div class="wrap">
