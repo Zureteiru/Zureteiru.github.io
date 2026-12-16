@@ -7,22 +7,22 @@
 <meta name="description" content="Workshop archive by Zureteiru: hardware build guides, offline Japanese reading and karaoke tools, synced music, and self-study agent skills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Old+Mincho:wght@600&text=%E3%81%9A%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B&display=swap">
 <style>
 :root{
   --paper:#141210;
   --card:#1c1915;
   --ink:#ede5d6;
-  --muted:#b5aa98;
+  --muted:#a99f8e;
   --line:rgba(237,229,214,.14);
   --line-strong:rgba(237,229,214,.4);
-  --shu:#9db57a;
+  --shu:#4f8a62;
   --two:var(--shu);
   --shu-ink:#0f1512;
   --shift:2px;
-  --display:"EB Garamond",Garamond,Georgia,serif;
-  --sans:"EB Garamond",Garamond,Georgia,serif;
-  --mono:"Courier Prime","Courier New",ui-monospace,monospace;
+  --display:"Newsreader",Georgia,serif;
+  --sans:"Newsreader",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 
@@ -85,11 +85,10 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   min-width:0;
 }
 .brand-word{
-  font-family:var(--mono);
-  font-weight:500;
-  font-size:13px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
+  font-family:"Zen Old Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  font-weight:600;
+  font-size:17px;
+  letter-spacing:.22em;
 }
 
 /* Hero */
@@ -106,7 +105,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 }
 .eyebrow{
   font-family:var(--mono);
-  font-size:12.5px;
+  font-size:12px;
   letter-spacing:.12em;
   text-transform:uppercase;
   color:var(--muted);
@@ -125,7 +124,7 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
   animation:rise .7s cubic-bezier(.22,1,.36,1) .08s both;
 }
 
-.hero-rule{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
+.hero-rule{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
 .hero-rule::before{content:"";width:40px;height:3px;background:var(--shu)}
 
 .lead{
@@ -186,7 +185,7 @@ section{
   align-items:center;
   gap:8px 14px;
   font-family:var(--mono);
-  font-size:12.5px;
+  font-size:12px;
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--two);
@@ -223,7 +222,7 @@ section{
 }
 .chip{
   font-family:var(--mono);
-  font-size:12.5px;
+  font-size:12px;
   padding:3px 8px;
   border:1px solid var(--line);
   background:color-mix(in srgb,var(--paper) 65%,transparent);
@@ -280,7 +279,7 @@ section{
   border-radius:0;
   padding:5px 12px;
   font-family:var(--mono);
-  font-size:12.5px;
+  font-size:12px;
   letter-spacing:.02em;
   cursor:pointer;
   display:inline-flex;
@@ -348,7 +347,7 @@ section{
 }
 .row-meta{
   font-family:var(--mono);
-  font-size:12.5px;
+  font-size:12px;
   letter-spacing:.04em;
   color:var(--muted);
   white-space:nowrap;
@@ -449,7 +448,7 @@ a:focus-visible,button:focus-visible{
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-word">Zureteiru</span>
+        <span class="brand-word" lang="ja" title="Zureteiru">ずれている</span>
       </div>
     </header>
 
