@@ -205,8 +205,22 @@ html,body{
   margin:0;
   max-width:60ch;
   font-size:18px;
-  color:var(--muted);
+  color:var(--ink);
   animation:rise .6s cubic-bezier(.22,1,.36,1) .14s both;
+}
+
+.lead a,
+.prose a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--shu);
+  text-underline-offset:4px;
+  transition:color .16s ease;
+}
+
+.lead a:hover,
+.prose a:hover{
+  color:var(--shu);
 }
 
 /* Editorial sections */
@@ -367,26 +381,11 @@ button:focus-visible{
     <main>
       <div class="hero">
         <h1 class="page-title">About</h1>
-        <div class="hero-rule">Edin · Zureteiru</div>
-        <!-- EDIT: Short intro about yourself -->
-        <p class="lead placeholder">Add a short introduction here.</p>
+        <div class="hero-rule">Edin Yılmaz · Zureteiru</div>
+        <p class="lead">Mechanical Engineering at Ege University. Undergrad researcher at <a href="https://mrml.com.tr" target="_blank" rel="noopener noreferrer">MRML</a>. Huge fan of giant robots.</p>
       </div>
 
-      <section class="about-section" aria-labelledby="sec-background">
-        <div class="sec-head">
-          <h2 id="sec-background">Background</h2>
-        </div>
-        <!-- EDIT: Background -->
-        <p class="prose placeholder">Add your background, studies, or current work here.</p>
-      </section>
-
-      <section class="about-section" aria-labelledby="sec-interests">
-        <div class="sec-head">
-          <h2 id="sec-interests">Interests &amp; Tools</h2>
-        </div>
-        <!-- EDIT: Interests & Tools -->
-        <p class="prose placeholder">Add your hardware, software, reading, or personal interests here.</p>
-      </section>
+      <!-- EDIT: Add extra sections here if needed -->
 
       <section class="about-section" aria-labelledby="sec-links">
         <div class="sec-head">
@@ -399,14 +398,24 @@ button:focus-visible{
               <span class="link-url">github.com/Zureteiru ↗</span>
             </a>
           </li>
-          <!-- EDIT: Add more links using the pattern below:
           <li>
-            <a href="https://example.com">
-              <span class="link-label">Label</span>
-              <span class="link-url">example.com ↗</span>
+            <a href="https://www.linkedin.com/in/edin-y%C4%B1lmaz-3b1417203/" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">LinkedIn</span>
+              <span class="link-url">linkedin.com/in/edin-yılmaz ↗</span>
             </a>
           </li>
-          -->
+          <li>
+            <a href="https://x.com/zureteiru" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">Twitter / X</span>
+              <span class="link-url">x.com/zureteiru ↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://mrml.com.tr" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">MRML</span>
+              <span class="link-url">mrml.com.tr ↗</span>
+            </a>
+          </li>
         </ul>
       </section>
     </main>
@@ -417,7 +426,7 @@ button:focus-visible{
           <circle cx="7" cy="7" r="4.5"/>
           <path d="M7 0v14M0 7h14"/>
         </svg>
-        <span>Zureteiru · 2026</span>
+        <span>Edin Yılmaz · 2026</span>
       </span>
       <a href="index.html">← Back to home</a>
     </footer>

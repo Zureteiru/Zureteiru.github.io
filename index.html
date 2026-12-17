@@ -359,6 +359,82 @@ section{
   text-decoration-color:var(--shu);
 }
 
+.sub-sites-head{
+  margin:18px 0 0;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--faint);
+}
+
+.sub-sites{
+  list-style:none;
+  margin:6px 0 0;
+  padding:0;
+  border-bottom:1px solid var(--rule);
+}
+
+.sub-site{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 16px;
+  padding:11px 0;
+  border-top:1px solid var(--rule);
+  font-size:15px;
+}
+
+.sub-site-main{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 10px;
+  min-width:0;
+}
+
+.sub-site-title{
+  color:var(--ink);
+  font-weight:500;
+  text-decoration:underline;
+  text-decoration-color:var(--rule-strong);
+  text-underline-offset:4px;
+  transition:color .16s ease,text-decoration-color .16s ease;
+}
+
+.sub-site-title:hover{
+  color:var(--shu);
+  text-decoration-color:var(--shu);
+}
+
+.sub-site-desc{
+  color:var(--muted);
+  font-size:14.5px;
+}
+
+.sub-site-links{
+  display:inline-flex;
+  align-items:baseline;
+  gap:12px;
+  font-family:var(--mono);
+  font-size:12px;
+  flex-shrink:0;
+}
+
+.sub-site-links a{
+  color:var(--muted);
+  text-decoration:underline;
+  text-decoration-color:var(--rule);
+  text-underline-offset:4px;
+  transition:color .16s ease,text-decoration-color .16s ease;
+}
+
+.sub-site-links a:hover{
+  color:var(--shu);
+  text-decoration-color:var(--shu);
+}
+
 /* Inline filter links */
 .filters{
   display:flex;
@@ -585,53 +661,6 @@ button:focus-visible{
           <article class="plate">
             <div class="plate-body">
               <div class="plate-kicker">
-                <span>Bench guides</span>
-                <span>·</span>
-                <span>3D + Copper</span>
-              </div>
-              <h3 class="plate-title">
-                <a class="plate-primary" href="https://zureteiru.github.io/build-guides/">Build guides</a>
-              </h3>
-              <p class="plate-desc">Animated 3D assembly guide for Micro-manipulator v4 alongside step-by-step soldering sheets for single-sided LPKF E44 milled PCBs (Impulse v1 and Pressure Amp v1).</p>
-              <div class="chips" aria-label="Included guides">
-                <span class="chip">3D Assembly</span>
-                <span class="chip">LPKF E44 PCBs</span>
-                <span class="chip">Impulse</span>
-                <span class="chip">Pressure Amp</span>
-              </div>
-              <div class="plate-links">
-                <span class="plate-url">zureteiru.github.io/build-guides ↗</span>
-                <a class="plate-source" href="https://github.com/Zureteiru/build-guides">source ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="plate">
-            <div class="plate-body">
-              <div class="plate-kicker">
-                <span>Finals prep</span>
-                <span>·</span>
-                <span>Day by day</span>
-              </div>
-              <h3 class="plate-title">
-                <a class="plate-primary" href="https://zureteiru.github.io/study-textbook/">Study textbook</a>
-              </h3>
-              <p class="plate-desc">My own textbook from daily tutoring sessions for the dynamics and heat transfer finals: lesson cards, worked and faded examples, problems with results, and a log of every mistake and its fix.</p>
-              <div class="chips" aria-label="Subjects">
-                <span class="chip">Dynamics (Hibbeler)</span>
-                <span class="chip">Heat Transfer (Incropera)</span>
-                <span class="chip">Mistake log</span>
-              </div>
-              <div class="plate-links">
-                <span class="plate-url">zureteiru.github.io/study-textbook ↗</span>
-                <a class="plate-source" href="https://github.com/Zureteiru/study-textbook">source ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="plate">
-            <div class="plate-body">
-              <div class="plate-kicker">
                 <span>空の境界</span>
                 <span>·</span>
                 <span>Reference wiki</span>
@@ -653,6 +682,28 @@ button:focus-visible{
             </div>
           </article>
         </div>
+
+        <div class="sub-sites-head">Lab &amp; personal</div>
+        <ul class="sub-sites">
+          <li class="sub-site">
+            <div class="sub-site-main">
+              <a class="sub-site-title" href="https://zureteiru.github.io/build-guides/">Build guides</a>
+              <span class="sub-site-desc">Micro-manipulator 3D assembly &amp; LPKF E44 PCB soldering sheets</span>
+            </div>
+            <div class="sub-site-links">
+              <a href="https://github.com/Zureteiru/build-guides">source ↗</a>
+            </div>
+          </li>
+          <li class="sub-site">
+            <div class="sub-site-main">
+              <a class="sub-site-title" href="https://zureteiru.github.io/study-textbook/">Study textbook</a>
+              <span class="sub-site-desc">Dynamics &amp; heat transfer finals notes</span>
+            </div>
+            <div class="sub-site-links">
+              <a href="https://github.com/Zureteiru/study-textbook">source ↗</a>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="sec-code" style="margin-top:48px">
@@ -779,7 +830,7 @@ button:focus-visible{
           <circle cx="7" cy="7" r="4.5"/>
           <path d="M7 0v14M0 7h14"/>
         </svg>
-        <span>Zureteiru · 2026</span>
+        <span>Edin Yılmaz · 2026</span>
       </span>
       <a href="https://github.com/Zureteiru">All public repositories on GitHub →</a>
     </footer>
