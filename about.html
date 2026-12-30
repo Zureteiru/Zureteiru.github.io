@@ -27,7 +27,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&family=Zen+Old+Mincho:wght@600&text=%E3%82%BA%E3%83%AC%E3%81%A6%E3%81%84%E3%82%8B&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600&text=%E3%82%BA%E3%83%AC%E3%81%A6%E3%81%84%E3%82%8B&display=swap">
 <style>
 :root,
 [data-theme="light"]{
@@ -35,7 +36,7 @@
   --bg:#ffffff;
   --ink:#191919;
   --muted:#6b6b6b;
-  --faint:#9a9a9a;
+  --faint:#737373;
   --rule:#e6e6e6;
   --rule-strong:#d0d0d0;
   --shu:#2e6b45;
@@ -48,7 +49,7 @@
   --bg:#000000;
   --ink:#ececec;
   --muted:#9a9a9a;
-  --faint:#666666;
+  --faint:#7a7a7a;
   --rule:#222222;
   --rule-strong:#333333;
   --shu:#4f8a62;
@@ -331,6 +332,16 @@ html,body{
   text-decoration-color:var(--shu);
 }
 
+/* Larger tap areas, same look */
+.nav-link,.theme-btn,.hero-rule a,.sub-site-title,.sub-site-links a,.colophon a{position:relative}
+.nav-link::after,.theme-btn::after,.hero-rule a::after,.plate-source::after,.sub-site-title::after,.sub-site-links a::after,.colophon a::after{
+  content:"";
+  position:absolute;
+  inset:-11px -8px;
+}
+.sub-site-title::after{inset:-9px -8px -1px}
+.sub-site-links a::after{inset:-5px -8px -9px}
+
 a:focus-visible,
 button:focus-visible{
   outline:1px solid var(--ink);
@@ -375,7 +386,7 @@ button:focus-visible{
           <a href="index.html" class="nav-link">Home</a>
           <a href="about.html" class="nav-link active" aria-current="page">About</a>
         </nav>
-        <button type="button" class="theme-btn" id="theme-btn" aria-label="Toggle color theme" aria-pressed="false">Dark mode</button>
+        <button type="button" class="theme-btn" id="theme-btn">Dark mode</button>
       </div>
     </header>
 
@@ -383,7 +394,7 @@ button:focus-visible{
       <div class="hero">
         <h1 class="page-title">About</h1>
         <div class="hero-rule">Edin Yılmaz · Zureteiru</div>
-        <p class="lead">Mechanical Engineering at Ege University. Undergrad researcher at <a href="https://mrml.com.tr" target="_blank" rel="noopener noreferrer">MRML</a>. Huge fan of giant robots.</p>
+        <p class="lead">Mechanical Engineering at Ege University. Undergrad researcher at <a href="https://mrml.com.tr">MRML</a>. Huge fan of giant robots.</p>
       </div>
 
       <!-- EDIT: Add extra sections here if needed -->
@@ -400,19 +411,19 @@ button:focus-visible{
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/edin-y%C4%B1lmaz-3b1417203/" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/edin-y%C4%B1lmaz-3b1417203/">
               <span class="link-label">LinkedIn</span>
               <span class="link-url">linkedin.com/in/edin-yılmaz ↗</span>
             </a>
           </li>
           <li>
-            <a href="https://x.com/zureteiru" target="_blank" rel="noopener noreferrer">
+            <a href="https://x.com/zureteiru">
               <span class="link-label">Twitter / X</span>
               <span class="link-url">x.com/zureteiru ↗</span>
             </a>
           </li>
           <li>
-            <a href="https://mrml.com.tr" target="_blank" rel="noopener noreferrer">
+            <a href="https://mrml.com.tr">
               <span class="link-label">MRML</span>
               <span class="link-url">mrml.com.tr ↗</span>
             </a>
@@ -455,7 +466,6 @@ button:focus-visible{
     document.documentElement.setAttribute("data-theme", currentTheme);
     if (themeBtn) {
       themeBtn.textContent = currentTheme === "dark" ? "Light mode" : "Dark mode";
-      themeBtn.setAttribute("aria-pressed", currentTheme === "dark" ? "true" : "false");
     }
     if (persist) {
       try {
